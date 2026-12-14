@@ -1,0 +1,17 @@
+--- # my first test playbook ducat
+- hosts: ops
+  user: ansible
+  become: yes
+  connection: ssh
+  tasks:
+   - name: Create a login user
+     user:
+      name: naman
+      password:
+              '$6$eCU/X.vhuAqsfeEG$fKpE9kstTyh/0yqDUJrxwcBKUuBtYgT1TET1bAfMI8GO5OxEbir/lPhwvF3bkR1bV7a9IA7VRZZgs5sgsl.7l.'
+      groups:   # Empty by default.
+      state: present
+      shell: /bin/bash       # Defaults to /bin/bash
+      system: no             # Defaults to no
+      createhome: yes        # Defaults to yes
+      home: /home/naman  # Defaults to /home/<username>

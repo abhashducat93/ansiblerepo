@@ -1,0 +1,12 @@
+--- # this is my testing var file
+- hosts: ops
+  user: ansible
+  become: yes
+  connection: ssh
+  tasks: 
+  - name: multiple package installation
+    apt: name={{ item }} state=absent
+    with_items:
+        - apache2
+        - curl
+        - vsftpd

@@ -1,0 +1,56 @@
+
+---
+# My First Test Playbook - Ducat
+
+- name: Install and Configure Apache Web Server
+  hosts: ops
+  user: ansible
+  become: yes
+  connection: ssh
+
+  vars:
+    pkgname: apache2
+    pkgname1: firewalld
+    project_root: /var/www/html
+    service_name: apache2
+    service_name1: firewalld
+
+  tasks:
+
+    - name: Install Apache2 Package
+      apt:
+        name: "{{ pkgname }}"
+        state: present
+        update_cache: yes
+
+    - name: Start Apache2 Service
+      service:
+        name: "{{ service_name }}"
+        state: started
+        enabled: yes
+
+    - name: Copy Web File to Document Root
+      copy:
+        src: /home/ansible/index.html
+        dest: "{{ project_root }}/index.html"
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Install Firewalld Package
+      apt:
+        name: "{{ pkgname1 }}"
+        state: present
+
+    - name: Start Firewalld Service
+      service:
+        name: "{{ service_name1 }}"
+        state: started
+        enabled: yes
+
+    - name: Allow HTTP Port 80
+      ansible.posix.firewalld:
+        port: 80/tcp
+        state: enabled
+        permanent: yes
+        immediate: yes

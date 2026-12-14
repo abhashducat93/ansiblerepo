@@ -1,0 +1,11 @@
+--- #playbook for file creation
+- name: file creation
+  hosts: ops
+  become: yes
+  connection: ssh
+  user: ansible
+  tasks:
+  - name: create a file
+    file:
+     path: /home/ansible/fileone
+     state: touch

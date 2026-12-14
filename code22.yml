@@ -1,0 +1,15 @@
+---
+ - name: loops Example
+   hosts: ops
+   user: ansible
+   become: yes
+   connection: ssh
+   tasks:
+   - name: Add several users
+     ansible.builtin.user:
+       name: "{{ item }}"
+       state: present
+       groups: "root"
+     loop:
+        - testuser1
+        - testuser2

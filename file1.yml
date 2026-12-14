@@ -1,0 +1,25 @@
+
+---
+- name: Download and install Tomcat
+  hosts: ops
+  become: yes
+  connection: ssh
+  user: ansible
+
+  tasks:
+
+  - name: Update apt package repository
+    apt:
+      update_cache: yes
+
+  - name: Install Tomcat
+    apt:
+      name: tomcat10
+      state: present
+
+  - name: Start Tomcat service
+    service:
+      name: tomcat10
+      state: started
+      enabled: yes
+

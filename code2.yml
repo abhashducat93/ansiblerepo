@@ -1,0 +1,13 @@
+--- #playbook for file creation
+- hosts: ops
+  become: true
+  connection: ssh
+  user: ansible
+  tasks:
+  - name: create a file
+    file:
+     path: /home/ansible/amannew
+     mode: 0777
+     owner: ansible
+     group: ansible
+     state: touch

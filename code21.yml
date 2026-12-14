@@ -1,0 +1,12 @@
+--- # this is my playbook for handlers
+- hosts: ops
+  user: ansible
+  become: yes
+  connection: ssh
+  tasks:
+  - name: Install HTTPD on rhel 8
+    action: apt name=apache2 state=present
+    notify: restart apache2
+  handlers:
+  - name: restart apache2
+    action: service name=apache2 state=stopped

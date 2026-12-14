@@ -1,0 +1,10 @@
+--- # my first test playbook ducat
+- hosts: ops
+  user: ansible
+  become: yes
+  connection: ssh
+  tasks:
+  - name: Ansible copy file to a remote server
+    copy:
+      src: /home/ansible/h3
+      dest: /tmp

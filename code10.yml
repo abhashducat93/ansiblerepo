@@ -1,0 +1,11 @@
+--- # my first test playbook ducat
+- hosts: ops
+  user: ansible
+  become: yes
+  connection: ssh
+  tasks:
+    - name: copy src.txt to files/backup_test and create a backup of src.txt
+      copy:
+        src: /home/ansible/file3
+        dest: /tmp/
+        backup: yes

@@ -1,0 +1,13 @@
+--- #playbook for directory creation
+- hosts: ops
+  become: yes
+  connection: ssh
+  user: ansible
+  tasks:
+  - name: create directory
+    file:
+     path: /home/ansible/dir2
+     state: directory
+     mode: 0755
+     owner: ansible
+     group: ansible

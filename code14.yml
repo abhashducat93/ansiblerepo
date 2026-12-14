@@ -1,0 +1,10 @@
+--- # this is my testing var file
+- hosts: ops
+  user: ansible
+  become: yes
+  connection: ssh
+  vars:
+    pkgname: vsftpd
+  tasks:
+  - name: Install ftp on ubuntu
+    action: apt name='{{pkgname}}' state=absent

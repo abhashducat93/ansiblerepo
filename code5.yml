@@ -1,0 +1,9 @@
+--- # my first test playbook ducat
+- hosts: ops
+  user: ansible
+  become: yes
+  connection: ssh
+  tasks:
+   - name: Create a group
+     group:
+      name: g1

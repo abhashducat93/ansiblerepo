@@ -1,0 +1,12 @@
+---
+- name: Change Primary Group of User
+  hosts: ops
+  become: true
+  connection: ssh
+
+  tasks:
+    - name: Change primary group
+      user:
+        name: aman
+        group: g1
+        state: present

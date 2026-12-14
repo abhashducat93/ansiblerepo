@@ -1,0 +1,23 @@
+---
+ - name: Prompt for user input
+   hosts: ops
+   become: yes
+   gather_facts: no
+   vars_prompt:
+     - name: user_name
+       prompt: Enter your user name
+       private: no
+     - name: password
+       prompt: Enter your password
+       private: yes
+   tasks:
+     - name: Create the output message
+       set_fact:
+         msg_output: "The username is {{ user_name }} and password is {{ password }}"
+
+     - name: Write message to file
+       copy:
+         content: "{{ msg_output }}"
+         dest: /tmp/abc.txt
+
+

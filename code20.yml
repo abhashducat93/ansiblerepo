@@ -1,0 +1,22 @@
+---
+- name: Writing Web Server
+  hosts: ops
+  remote_user: ansible
+  become: yes
+  connection: ssh
+
+  tasks:
+   - name: Install the servers
+     ansible.builtin.apt:
+      name:
+      - vsftpd
+      state: present
+     tags:
+     - abc
+   - name: Install the servers
+     ansible.builtin.apt:
+      name:
+      - curl
+      state: present
+     tags:
+     - xyz

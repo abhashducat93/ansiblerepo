@@ -1,0 +1,29 @@
+--- # my first test playbook ducat
+- hosts: ops
+  user: ansible
+  become: yes
+  connection: ssh
+  vars:
+    pkgname: apache2
+    pkgname1: firewalld
+    project_root: /var/www/html
+    service_name: apache2
+    service_name1: firewalld
+  tasks:
+  - name: Install apache2 Package
+    apt: name='{{ pkgname }}' state=present
+  - name: Start Services
+    service: name='{{ service_name }}' state=started
+  - name: copy webfile to dir
+    copy: src=/home/ansible/index.html dest='{{ project_root }}'
+  - name: to install firewall
+    apt: name='{{ pkgname1 }}' state=present
+  - name: to start firewalld
+    service: name='{{ service_name1 }}' state=started
+  - name: Allow custom port (e.g., 8080)
+      ansible.posix.firewalld:
+        port: 80/tcp
+        state: enabled
+        permanent: yes
+        immediate: yes
+

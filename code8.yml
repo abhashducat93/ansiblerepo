@@ -1,0 +1,18 @@
+--- # my first test playbook ducat
+- hosts: ops
+  user: ansible
+  become: yes
+  connection: ssh
+  tasks:
+  - name: Ansible copy file force
+    copy:
+      src: /home/ansible/file3
+      dest: /home/ansible/
+      force: yes
+  - name: Set perms of file
+    file:
+      path: /home/ansible/file3
+      state: file
+      owner: ansible
+      group: g1
+      mode: 0600

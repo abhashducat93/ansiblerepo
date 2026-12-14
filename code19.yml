@@ -1,0 +1,16 @@
+--- # this is my testing var file
+- hosts: ops
+  user: ansible
+  become: yes
+  connection: ssh
+  vars:
+   mydict: {
+            'Name': 'abhash',
+            'Email': 'abhashkumar1993@gmail.com',
+            'location': 'noida'
+            }
+  tasks:
+    - name: Deploy Greeting
+      copy:
+        dest: "/tmp/xyz"
+        content: "{{ mydict }}"

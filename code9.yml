@@ -1,0 +1,11 @@
+--- # my first test playbook ducat
+- hosts:  ops
+  user: ansible
+  become: yes
+  connection: ssh
+  tasks:
+  - name: copy the file between directories on a remote server
+    copy:
+      src: /home/ansible/file3
+      dest: /home/
+      remote_src: yes
